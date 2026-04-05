@@ -1,0 +1,22 @@
+name: Eternal Keep Alive
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Se ejecuta cada 6 horas automáticamente
+  workflow_dispatch:      # Permite activarlo manualmente
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350 # Casi 6 horas (dejamos margen para que GitHub no se enoje)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright
+        run: |
+          npm install playwright
+          npx playwright install chromium
+      - name: Run Eternal Bot
+        run: node bot.js
+        
